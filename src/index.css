@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Background Hierarchy ── */
+  --bg-base:    #0a0a0a;
+  --bg-raised:  #111111;
+  --bg-surface: #161616;
+  --bg-overlay: #1c1c1c;
+
+  /* ── Accent ── */
+  --amber:       #e8a020;
+  --amber-dim:   rgba(232,160,32,0.10);
+  --amber-faint: rgba(232,160,32,0.05);
+
+  /* ── Text ── */
+  --text-primary:  #e8eaf0;
+  --text-secondary: rgba(232,234,240,0.65);
+  --text-muted:    rgba(232,234,240,0.35);
+  --text-ghost:    rgba(232,234,240,0.12);
+
+  /* ── Borders ── */
+  --border-bright:  rgba(232,160,32,0.50);
+  --border-dim:     rgba(232,160,32,0.18);
+  --border-subtle:  rgba(232,234,240,0.10);
+  --border-faint:   rgba(232,234,240,0.06);
+
+  /* ── Typography ── */
+  --font-display: 'JetBrains Mono', monospace;  /* headings & accents  */
+  --font-body:    'Inter', sans-serif;           /* paragraphs & UI     */
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* ── Shape ── */
+  --radius:    0px;
+  --radius-sm: 2px;
+
+  /* ── Motion ── */
+  --transition: all 0.2s ease;
+
+  /* ── Elevation ── */
+  --shadow: 0 4px 24px rgba(0,0,0,0.7);
+
+  /* Legacy aliases (keep other sections working) */
+  --navy-950: #0a0a0a;
+  --navy-900: #111111;
+  --navy-800: #161616;
+  --navy-700: #1c1c1c;
+  --navy-500: #2a2a2a;
+  --gold:          var(--amber);
+  --gold-light:    #f0b83a;
+  --gold-dim:      var(--amber-dim);
+  --white:         var(--text-primary);
+  --white-dim:     var(--text-secondary);
+  --white-muted:   var(--text-muted);
+  --white-ghost:   var(--text-ghost);
+  --border:        var(--border-dim);
+  --radius-lg:     var(--radius-sm);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* CAD grid overlay — sharp 1px lines, no blur, no fade */
+  background-image:
+    linear-gradient(var(--border-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-faint) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 0; }
+
+@keyframes fadeInUp  { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+@keyframes pulse     { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+@keyframes bounce    { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+@keyframes blink-caret { 0%,100% { opacity:1; } 50% { opacity:0; } }
