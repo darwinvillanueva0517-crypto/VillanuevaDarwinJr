@@ -82,12 +82,12 @@
 }
 .btn-primary {
   background: var(--amber);
-  color: #080808;
+  color: var(--text-on-accent);
   border: 1px solid var(--amber);
 }
 .btn-primary:hover {
-  background: #f0b83a;
-  border-color: #f0b83a;
+  background: #33dcff;
+  border-color: #33dcff;
   transform: translateY(-1px);
 }
 .btn-outline {
@@ -98,6 +98,24 @@
 .btn-outline:hover {
   background: var(--amber-dim);
   transform: translateY(-1px);
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--amber);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+.theme-toggle:hover {
+  background: var(--amber-faint);
+  border-color: var(--amber);
 }
 
 /* ─── Tags / Pills → rectangular chips ─── */
@@ -126,7 +144,7 @@
   transition: var(--transition);
 }
 .navbar--scrolled {
-  background: rgba(10,10,10,0.97);
+  background: var(--bg-nav);
   backdrop-filter: blur(4px);
   padding: 10px 0;
   border-bottom: 1px solid var(--border-subtle);
@@ -139,7 +157,7 @@
 .navbar__initials {
   width: 36px; height: 36px;
   background: var(--amber);
-  color: #080808;
+  color: var(--text-on-accent);
   border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-mono); font-weight: 700; font-size: 0.88rem;
@@ -161,8 +179,20 @@
   border-radius: var(--radius-sm); text-decoration: none;
   border: 1px solid transparent;
 }
-.navbar__links li a:hover,
+/* Default active state */
 .navbar__links li a.active {
+  color: var(--amber);
+  background: var(--amber-faint);
+  border-color: var(--border-dim);
+}
+/* While hovering anywhere in the nav list, suppress active on ALL links */
+.navbar__links:hover li a.active {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: transparent;
+}
+/* Only the directly hovered link gets highlighted */
+.navbar__links li a:hover {
   color: var(--amber);
   background: var(--amber-faint);
   border-color: var(--border-dim);
@@ -523,6 +553,7 @@
   text-transform: uppercase; margin-bottom: 14px;
 }
 .skills__soft-list  { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.skills__tag-list   { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
 .skills__soft-tag   {
   padding: 6px 16px;
   border: 1px solid var(--border-subtle);
@@ -588,18 +619,6 @@
 
 @media (max-width: 480px) { .projects__grid { grid-template-columns: 1fr; } }
 
-
-/* ===================================================================
-   ACHIEVEMENTS
-   =================================================================== */
-.achievements__grid      { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-.achievement-card        { display: flex; gap: 14px; align-items: flex-start; }
-.achievement-card__icon  { font-size: 1.4rem; flex-shrink: 0; }
-.achievement-card__title { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-.achievement-card__year  { font-family: var(--font-mono); font-size: 0.7rem; color: var(--amber); letter-spacing: 0.1em; display: block; margin-bottom: 6px; }
-.achievement-card__desc  { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
-
-
 /* ===================================================================
    COMPETITIONS
    =================================================================== */
@@ -620,23 +639,6 @@
   font-family: var(--font-mono); font-size: 0.78rem; color: var(--amber); font-weight: 500;
 }
 
-
-/* ===================================================================
-   LEADERSHIP
-   =================================================================== */
-.leadership__grid           { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.leadership-card__top       { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.leadership-card__icon      { font-size: 1.1rem; color: var(--amber); }
-.leadership-card__year      {
-  font-family: var(--font-mono); font-size: 0.68rem;
-  color: var(--text-muted); background: var(--bg-overlay);
-  padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-faint);
-}
-.leadership-card__position  { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-.leadership-card__org       { font-size: 0.83rem; color: var(--amber); margin-bottom: 8px; font-style: italic; }
-.leadership-card__desc      { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
-
-
 /* ===================================================================
    CERTIFICATES
    =================================================================== */
@@ -655,7 +657,7 @@
 .cert-card__organizer { font-size: 0.8rem; color: var(--amber); margin-bottom: 5px; }
 .cert-card__date     { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
 .cert-modal          {
-  position: fixed; inset: 0; background: rgba(10,10,10,0.94);
+  position: fixed; inset: 0; background: var(--bg-modal);
   z-index: 2000; display: flex; align-items: center; justify-content: center;
   backdrop-filter: blur(4px); animation: fadeIn 0.18s ease;
 }
@@ -691,6 +693,36 @@
   border-radius: var(--radius-sm); padding: 6px 14px; display: inline-block;
 }
 .resume__hint code   { font-family: var(--font-mono); color: var(--amber); font-size: 0.7rem; }
+.resume__image-preview {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+.resume__image-preview a {
+  display: block;
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.resume__image-preview a:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.resume__preview-img {
+  width: 100%;
+  display: block;
+  object-fit: contain;
+}
+.resume__preview-caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
 .resume__preview-grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
 .resume__preview-card  { text-align: center; padding: 22px; }
 .resume__preview-icon  { font-size: 1.4rem; display: block; margin-bottom: 9px; }

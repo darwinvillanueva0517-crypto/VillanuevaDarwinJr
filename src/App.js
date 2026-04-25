@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
-import { FiGithub, FiLinkedin, FiMail, FiArrowDown, FiDownload, FiEye, FiMapPin, FiSend, FiExternalLink } from 'react-icons/fi';
+import { FiLinkedin, FiMail, FiArrowDown, FiDownload, FiEye, FiMapPin, FiSend, FiExternalLink, FiSun, FiMoon } from 'react-icons/fi';
 import picture from './picture.png';
 import './App.css';
 
@@ -17,9 +17,9 @@ const personalInfo = {
   course: "Bachelor of Science in Computer Engineering",
   yearLevel: "3rd Year",
   email: "s2023102048@firstasia.edu.ph",
-  github: "https://github.com/darwinvillanueva",
-  linkedin: "https://linkedin.com/in/darwinvillanueva",
-  location: "Philippines",
+  github: "https://github.com/s2023102048",
+  linkedin: "https://www.linkedin.com/in/darwin-jr-villanueva-8b2858380",
+  location: "Tanauan City, Batangas",
   photo: picture,
 };
 
@@ -50,6 +50,15 @@ const education = [
     details: "Completed Senior High School under the STEM strand (STEM Engineering).",
     relevantCourses: [],
   },
+  {
+    school: "FAITH Catholic School",
+    degree: "Junior High School",
+    period: "2016 – 2020",
+    yearLevel: "",
+    status: "Graduated",
+    details: "Completed Junior High School at FAITH Catholic School.",
+    relevantCourses: [],
+  },
 ];
 
 const skills = {
@@ -69,32 +78,172 @@ const skills = {
     { name: "Proteus (Simulation)", level: 70 },
     { name: "FPGA / Verilog", level: 65 },
     { name: "Multimeter & Oscilloscope", level: 75 },
+    { name: "Xilinx / Quartus Prime", level: 70 },
+    { name: "ESP32 & IoT", level: 80 },
+    { name: "EasyEDA / PCB Design", level: 75 },
+    { name: "MATLAB", level: 70 },
+    { name: "Logic Analyzer", level: 70 },
   ],
   softSkills: ["Problem Solving", "Teamwork", "Communication", "Time Management", "Critical Thinking"],
 };
 
 const projects = [
-  { id: 1, title: "Smart Home Automation System", category: "Arduino/Embedded System", description: "An Arduino-based home automation system that controls lights, fans, and security features via mobile app using Bluetooth and Wi-Fi modules.", tools: ["Arduino Uno", "C++", "Bluetooth HC-05", "Relay Module"], role: "Lead Developer & Circuit Designer", github: "", demo: "", image: null },
-  { id: 2, title: "Digital Logic Circuit Simulator", category: "Circuit/Electronics Project", description: "Simulation of basic digital logic circuits including combinational and sequential circuits using Proteus software.", tools: ["Proteus", "Verilog HDL", "Digital ICs"], role: "Circuit Designer", github: "", demo: "", image: null },
-  { id: 3, title: "Student Task Manager App", category: "Mobile App", description: "A mobile application for Android that helps students manage academic tasks, deadlines, and schedules with reminders.", tools: ["Java", "Android Studio", "SQLite"], role: "Full-Stack Mobile Developer", github: "", demo: "", image: null },
-  { id: 4, title: "Personal Portfolio Website", category: "Web Application", description: "A responsive professional portfolio website built with ReactJS showcasing academic background, skills, and projects.", tools: ["ReactJS", "HTML/CSS", "JavaScript"], role: "Front-End Developer", github: "", demo: "", image: null },
-  { id: 5, title: "IoT Environment Monitoring System", category: "Capstone/Pre-Capstone Work", description: "Pre-capstone IoT project that monitors environmental parameters using sensors and displays data on a web dashboard.", tools: ["Arduino", "ESP8266", "C++", "Python"], role: "Embedded Systems Developer", github: "", demo: "", image: null },
+  {
+    id: 1,
+    title: "Automatic Plate Number Recognition",
+    category: "Software / AI",
+    description: "A computer vision system that automatically detects and reads vehicle license plates from images or video streams, developed as a CPE Capstone Project (CPE-CP2).",
+    tools: ["Python", "OpenCV", "Tesseract OCR", "Machine Learning"],
+    role: "Lead Developer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 2,
+    title: "PyQt6-Based Component Management System with MySQL Integration",
+    category: "Software / OOP",
+    description: "An object-oriented desktop application built with PyQt6 that manages electronic components through a MySQL database backend, applying core OOP principles such as inheritance, encapsulation, and polymorphism.",
+    tools: ["Python", "PyQt6", "MySQL", "OOP"],
+    role: "Full-Stack Developer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 3,
+    title: "RLC Circuit Analyzer Using Laplace Transform Techniques",
+    category: "Circuit / Math",
+    description: "Mathematical analysis and simulation of RLC circuits using Laplace Transform methods to derive and verify time-domain and frequency-domain behavior for CPE Mathematics.",
+    tools: ["MATLAB", "Laplace Transform", "Circuit Theory"],
+    role: "Circuit Analyst",
+    github: "", demo: "", image: null,
+  },
+
+  {
+    id: 5,
+    title: "FPGA-Based Elevator Control System",
+    category: "FPGA / Digital Design",
+    description: "A hardware-level elevator control system implemented on an FPGA using Verilog HDL, featuring floor selection logic, door timing control, and directional movement using finite state machines.",
+    tools: ["Verilog HDL", "FPGA", "Quartus Prime", "FSM Design"],
+    role: "FPGA Designer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 6,
+    title: "Two-Digit Decimal Counter Circuit",
+    category: "Circuit / Electronics",
+    description: "Hardware implementation of a two-digit (00–99) decimal counter circuit using 7-segment displays and cascaded BCD counter ICs on a breadboard or PCB.",
+    tools: ["Digital ICs", "7-Segment Display", "BCD Counter", "Breadboard"],
+    role: "Circuit Builder",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 7,
+    title: "Automated Egg Incubation System",
+    category: "Embedded / IoT",
+    description: "An IoT-enabled automated egg incubator featuring feedback-controlled actuator management for temperature and humidity regulation, with real-time environmental monitoring and remote data logging.",
+    tools: ["Arduino", "ESP32", "DHT22 Sensor", "PID Control", "IoT", "C++"],
+    role: "Embedded Systems & IoT Developer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 8,
+    title: "RISC-V Register File Design and Testbench Development",
+    category: "FPGA / Digital Design",
+    description: "Design and simulation of a RISC-V register file architecture in Verilog HDL, including a comprehensive testbench to verify read/write operations and data integrity across all registers.",
+    tools: ["Verilog HDL", "RISC-V Architecture", "ModelSim", "Testbench"],
+    role: "Hardware Designer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 9,
+    title: "Boolean Expression Calculator and Simplifier using Boolean Algebra",
+    category: "Software / OOP",
+    description: "A desktop application featuring a graphical user interface that simplifies Boolean expressions using Karnaugh Map and algebraic methods, with dynamic visual rendering of the resulting logic gate circuit.",
+    tools: ["Python", "Tkinter", "Boolean Algebra", "K-Map"],
+    role: "Developer & UI Designer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 10,
+    title: "ESP32-Based Embedded System with Peripheral Interfacing",
+    category: "Embedded / IoT",
+    description: "An embedded system project built around the ESP32 microcontroller, integrating multiple peripherals such as sensors, displays, and communication modules to demonstrate real-time data acquisition and control.",
+    tools: ["ESP32", "C++", "Arduino IDE", "I2C", "SPI", "UART"],
+    role: "Embedded Systems Developer",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 11,
+    title: "Digital System Design Troubleshooting",
+    category: "Circuit / Electronics",
+    description: "Systematic identification and resolution of faults in digital logic circuits, including combinational and sequential designs, using oscilloscopes, logic analyzers, and simulation tools.",
+    tools: ["Oscilloscope", "Logic Analyzer", "Proteus", "Digital ICs"],
+    role: "Systems Troubleshooter",
+    github: "", demo: "", image: null,
+  },
+  {
+    id: 12,
+    title: "32-bit ALU Architecture Design",
+    category: "FPGA / Digital Design",
+    description: "Design and implementation of a 32-bit Arithmetic Logic Unit (ALU) capable of performing arithmetic and logical operations, synthesized and simulated using Verilog HDL on Xilinx.",
+    tools: ["Verilog HDL", "Xilinx", "FPGA"],
+    role: "Hardware Designer",
+    github: "", demo: "", image: null,
+  },
 ];
 
-const achievements = [
-  // { title: "Dean's Lister", year: "2023", description: "Academic Year 2022–2023, 1st Semester" },
-];
+
 
 const competitions = [
-  // { name: "Programming Contest", year: "2023", role: "Participant", award: "Finalist", organizer: "FAITH Colleges" },
+  {
+    name: "Collegiate Varsity Chess Player",
+    year: "2017 – Present",
+    role: "Competitive Player",
+    award: "",
+    organizer: "NCAA SOUTH PLAYER CHESS",
+    description: "Representing the school as a competitive chess player at the varsity level in the NCAA South.",
+  },
+  {
+    name: "CPE Olympics Chess Champion",
+    year: "2026",
+    role: "Gold Medalist",
+    award: "",
+    organizer: "CPE Olympics",
+    description: "Competed and won the Gold Medal in chess at the CPE Olympics 2026.",
+  },
 ];
 
-const leadership = [
-  // { position: "Class Representative", organization: "CPE 3A", year: "2023–2024", description: "Coordinated class activities." },
-];
+
 
 const certificates = [
-  // { title: "Introduction to IoT", organizer: "Cisco Networking Academy", date: "March 2023", image: null },
+  {
+    title: "Building Sustainable Future: Empowering Communities through HIV Awareness and Education",
+    organizer: "FAITH Colleges",
+    date: "2024",
+    image: "/certificates/building sustainable.jpg",
+  },
+  {
+    title: "Engineering the Future: Career Stories and Industry Insights",
+    organizer: "FAITH Colleges — College of Engineering",
+    date: "2024",
+    image: "/certificates/Engineering the Future.png",
+  },
+  {
+    title: "Arduino Workshop Part 2: Integration of Hardware",
+    organizer: "FAITH Colleges — CPE Department",
+    date: "2024",
+    image: "/certificates/arduino workshop.png",
+  },
+  {
+    title: "Backend Development Foundations: From Concepts to Practice",
+    organizer: "FAITH Colleges — CITE Department",
+    date: "2024",
+    image: "/certificates/backend.png",
+  },
+  {
+    title: "2026 Collaborative Project Presentation and Prototype Exhibition",
+    organizer: "FAITH Colleges — College of Engineering",
+    date: "2026",
+    image: "/certificates/2026 collab.PNG",
+  },
 ];
 
 const navLinks = [
@@ -103,9 +252,7 @@ const navLinks = [
   { label: "Education", to: "education" },
   { label: "Skills", to: "skills" },
   { label: "Projects", to: "projects" },
-  { label: "Achievements", to: "achievements" },
-  { label: "Competitions", to: "competitions" },
-  { label: "Leadership", to: "leadership" },
+  { label: "Extracurricular", to: "competitions" },
   { label: "Certificates", to: "certificates" },
   { label: "Resume", to: "resume" },
   { label: "Contact", to: "contact" },
@@ -115,7 +262,7 @@ const navLinks = [
 // COMPONENTS
 // ============================================================
 
-function Navbar() {
+function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
@@ -130,13 +277,20 @@ function Navbar() {
           <span className="navbar__initials">DJV</span>
           <span className="navbar__name">{personalInfo.firstName}</span>
         </div>
-        <button className={`navbar__toggle ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-          <span /><span /><span />
-        </button>
+        
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
+            {theme === 'dark' ? <FiSun /> : <FiMoon />}
+          </button>
+          <button className={`navbar__toggle ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+            <span /><span /><span />
+          </button>
+        </div>
+
         <ul className={`navbar__links ${menuOpen ? 'navbar__links--open' : ''}`}>
           {navLinks.map((link) => (
             <li key={link.to}>
-              <Link to={link.to} smooth={true} duration={600} offset={-70} spy={true} activeClass="active" onClick={() => setMenuOpen(false)}>{link.label}</Link>
+              <Link to={link.to} smooth={false} duration={0} offset={-70} spy={true} activeClass="active" onClick={() => setMenuOpen(false)}>{link.label}</Link>
             </li>
           ))}
         </ul>
@@ -174,7 +328,6 @@ function Home() {
             <Link to="contact" smooth={true} duration={600} offset={-70}><button className="btn btn-outline">Get in Touch</button></Link>
           </div>
           <div className="home__socials">
-            <a href={personalInfo.github} target="_blank" rel="noreferrer"><FiGithub /></a>
             <a href={personalInfo.linkedin} target="_blank" rel="noreferrer"><FiLinkedin /></a>
             <a href={`mailto:${personalInfo.email}`}><FiMail /></a>
           </div>
@@ -223,6 +376,7 @@ function About() {
               <div className="about__detail-item"><span className="about__detail-label">Course</span><span className="about__detail-value">{personalInfo.course}</span></div>
               <div className="about__detail-item"><span className="about__detail-label">Year Level</span><span className="about__detail-value">{personalInfo.yearLevel}</span></div>
               <div className="about__detail-item"><span className="about__detail-label">Focus Area</span><span className="about__detail-value">Embedded Systems & IoT</span></div>
+              <div className="about__detail-item"><span className="about__detail-label">Extracurricular</span><span className="about__detail-value">Varsity Chess — NCAA South (2017 – Present)</span></div>
             </div>
           </div>
           <div className="about__strengths-col">
@@ -282,13 +436,8 @@ function Education() {
   );
 }
 
-function SkillBar({ name, level }) {
-  return (
-    <div className="skill-bar">
-      <div className="skill-bar__header"><span className="skill-bar__name">{name}</span><span className="skill-bar__level">{level}%</span></div>
-      <div className="skill-bar__track"><div className="skill-bar__fill" style={{ width: `${level}%` }} /></div>
-    </div>
-  );
+function SkillTag({ name }) {
+  return <span className="skills__soft-tag">{name}</span>;
 }
 
 function Skills() {
@@ -303,13 +452,13 @@ function Skills() {
         <div className="skills__grid">
           <div className="card">
             <h3 className="skills__col-title"><span className="skills__col-icon">{'</>'}</span> Programming Languages</h3>
-            {skills.programmingLanguages.map((s) => <SkillBar key={s.name} {...s} />)}
+            <div className="skills__tag-list">{skills.programmingLanguages.map((s) => <SkillTag key={s.name} name={s.name} />)}</div>
+            <h3 className="skills__col-title" style={{ marginTop: 28 }}><span className="skills__col-icon">⚡</span> Web Development</h3>
+            <div className="skills__tag-list">{skills.webDevelopment.map((s) => <SkillTag key={s.name} name={s.name} />)}</div>
           </div>
           <div className="card">
-            <h3 className="skills__col-title"><span className="skills__col-icon">⚡</span> Web Development</h3>
-            {skills.webDevelopment.map((s) => <SkillBar key={s.name} {...s} />)}
-            <h3 className="skills__col-title" style={{ marginTop: 28 }}><span className="skills__col-icon">🔧</span> Hardware & Tools</h3>
-            {skills.hardwareTools.map((s) => <SkillBar key={s.name} {...s} />)}
+            <h3 className="skills__col-title"><span className="skills__col-icon">🔧</span> Hardware & Tools</h3>
+            <div className="skills__tag-list">{skills.hardwareTools.map((s) => <SkillTag key={s.name} name={s.name} />)}</div>
           </div>
         </div>
         <div className="skills__soft">
@@ -321,7 +470,7 @@ function Skills() {
   );
 }
 
-const PROJECT_CATEGORIES = ['All', 'Arduino/Embedded System', 'Circuit/Electronics Project', 'Mobile App', 'Web Application', 'Capstone/Pre-Capstone Work'];
+const PROJECT_CATEGORIES = ['All', 'Software / AI', 'Software / OOP', 'Embedded / IoT', 'FPGA / Digital Design', 'Circuit / Electronics', 'Circuit / PCB Design', 'Circuit / Math'];
 
 function Projects() {
   const [filter, setFilter] = useState('All');
@@ -330,8 +479,8 @@ function Projects() {
     <section id="projects" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-label">04. Projects</span>
-          <h2 className="section-title">My <span>Work</span></h2>
+          <span className="section-label">04. Projects & Achievements</span>
+          <h2 className="section-title">Projects & <span>Achievements</span></h2>
           <div className="section-divider" />
         </div>
         <div className="projects__filters">
@@ -342,9 +491,6 @@ function Projects() {
         <div className="projects__grid">
           {filtered.map((proj) => (
             <div key={proj.id} className="card project-card">
-              <div className="project-card__img">
-                {proj.image ? <img src={proj.image} alt={proj.title} /> : <div className="project-card__img-placeholder"><span>{proj.category.split('/')[0]}</span></div>}
-              </div>
               <div className="project-card__body">
                 <span className="project-card__category">{proj.category}</span>
                 <h3 className="project-card__title">{proj.title}</h3>
@@ -352,9 +498,7 @@ function Projects() {
                 <p className="project-card__role"><span className="project-card__role-label">Role: </span>{proj.role}</p>
                 <div className="project-card__tools">{proj.tools.map((t) => <span key={t} className="tag">{t}</span>)}</div>
                 <div className="project-card__links">
-                  {proj.github && <a href={proj.github} target="_blank" rel="noreferrer" className="project-card__link"><FiGithub /> GitHub</a>}
                   {proj.demo && <a href={proj.demo} target="_blank" rel="noreferrer" className="project-card__link"><FiExternalLink /> Demo</a>}
-                  {!proj.github && !proj.demo && <span className="project-card__no-link">Links coming soon</span>}
                 </div>
               </div>
             </div>
@@ -365,43 +509,17 @@ function Projects() {
   );
 }
 
-function Achievements() {
-  return (
-    <section id="achievements" className="section">
-      <div className="container">
-        <div className="section-header">
-          <span className="section-label">05. Achievements</span>
-          <h2 className="section-title">Academic <span>Achievements</span></h2>
-          <div className="section-divider" />
-        </div>
-        {achievements.length === 0 ? (
-          <div className="empty-state"><span style={{ fontSize: '2rem' }}>🏅</span><p>Add your achievements in the <code style={{ color: 'var(--gold)' }}>achievements</code> array in App.js</p></div>
-        ) : (
-          <div className="achievements__grid">
-            {achievements.map((ach, i) => (
-              <div key={i} className="card achievement-card">
-                <div className="achievement-card__icon">🏆</div>
-                <div><h3 className="achievement-card__title">{ach.title}</h3><span className="achievement-card__year">{ach.year}</span><p className="achievement-card__desc">{ach.description}</p></div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
 function Competitions() {
   return (
     <section id="competitions" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-label">06. Competitions</span>
-          <h2 className="section-title">Competitions <span>Joined</span></h2>
+          <span className="section-label">05. Extracurricular</span>
+          <h2 className="section-title">Competitions & <span>Extracurricular</span></h2>
           <div className="section-divider" />
         </div>
         {competitions.length === 0 ? (
-          <div className="empty-state"><span style={{ fontSize: '2rem' }}>🥇</span><p>Add your competitions in the <code style={{ color: 'var(--gold)' }}>competitions</code> array in App.js</p></div>
+          <div className="empty-state"><span style={{ fontSize: '2rem' }}>🥇</span><p>Add your activities in the <code style={{ color: 'var(--gold)' }}>competitions</code> array in App.js</p></div>
         ) : (
           <div className="competitions__list">
             {competitions.map((comp, i) => (
@@ -414,7 +532,8 @@ function Competitions() {
                     <span className="competition-card__meta-item">👤 {comp.role}</span>
                     <span className="competition-card__meta-item">🏢 {comp.organizer}</span>
                   </div>
-                  {comp.award && <span className="competition-card__award">🏆 {comp.award}</span>}
+                  {comp.description && <p className="competition-card__desc" style={{ marginTop: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{comp.description}</p>}
+                  {comp.award && <span className="competition-card__award" style={{ marginTop: '8px', display: 'inline-block' }}>🏆 {comp.award}</span>}
                 </div>
               </div>
             ))}
@@ -425,33 +544,7 @@ function Competitions() {
   );
 }
 
-function Leadership() {
-  return (
-    <section id="leadership" className="section">
-      <div className="container">
-        <div className="section-header">
-          <span className="section-label">07. Leadership</span>
-          <h2 className="section-title">Leadership & <span>Organizations</span></h2>
-          <div className="section-divider" />
-        </div>
-        {leadership.length === 0 ? (
-          <div className="empty-state"><span style={{ fontSize: '2rem' }}>👥</span><p>Add your leadership roles in the <code style={{ color: 'var(--gold)' }}>leadership</code> array in App.js</p></div>
-        ) : (
-          <div className="leadership__grid">
-            {leadership.map((item, i) => (
-              <div key={i} className="card">
-                <div className="leadership-card__top"><div className="leadership-card__icon">◈</div><span className="leadership-card__year">{item.year}</span></div>
-                <h3 className="leadership-card__position">{item.position}</h3>
-                <p className="leadership-card__org">{item.organization}</p>
-                <p className="leadership-card__desc">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
+
 
 function Certificates() {
   const [selected, setSelected] = useState(null);
@@ -497,6 +590,7 @@ function Certificates() {
 }
 
 function Resume() {
+  const [showResume, setShowResume] = useState(false);
   return (
     <section id="resume" className="section">
       <div className="container">
@@ -514,46 +608,54 @@ function Resume() {
             <p className="resume__school-text">{personalInfo.course} — {personalInfo.school}</p>
             <p className="resume__note">Download or view the full resume to learn more about my academic background, skills, projects, and achievements.</p>
             <div className="resume__actions">
-              <a href="/resume.pdf" download className="btn btn-primary"><FiDownload /> Download PDF Resume</a>
-              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="btn btn-outline"><FiEye /> View Resume</a>
+              <a href="/resume.png" download className="btn btn-primary"><FiDownload /> Download Resume</a>
+              <button onClick={() => setShowResume(true)} className="btn btn-outline"><FiEye /> View Resume</button>
             </div>
-            <p className="resume__hint">📌 Place your <code>resume.pdf</code> inside the <code>public/</code> folder.</p>
           </div>
         </div>
-        <div className="resume__preview-grid">
-          {[
-            { icon: '🎓', label: 'Education', desc: 'FAITH Colleges — BS Computer Engineering, 3rd Year' },
-            { icon: '⚙️', label: 'Skills', desc: 'C++, Python, Java, ReactJS, HTML/CSS, Arduino, Verilog HDL' },
-            { icon: '💼', label: 'Projects', desc: 'IoT systems, embedded projects, web apps, mobile apps' },
-            { icon: '🏅', label: 'Achievements', desc: 'Academic honors and recognitions' },
-          ].map((item) => (
-            <div key={item.label} className="card resume__preview-card">
-              <span className="resume__preview-icon">{item.icon}</span>
-              <h4 className="resume__preview-label">{item.label}</h4>
-              <p className="resume__preview-desc">{item.desc}</p>
+        {showResume && (
+          <div className="cert-modal" onClick={() => setShowResume(false)}>
+            <div className="cert-modal__inner" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '800px', width: '95%' }}>
+              <button className="cert-modal__close" onClick={() => setShowResume(false)}>✕</button>
+              <img src="/resume.png" alt="Resume" className="cert-modal__img" style={{ marginBottom: 0, maxHeight: '85vh', objectFit: 'contain' }} />
             </div>
-          ))}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
 }
 
 function Contact() {
+  const FORMSPREE_URL = 'https://formspree.io/f/mgorpwrd';
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
-    window.open(mailto, '_blank');
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setStatus('sending');
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: form.name, email: form.email, subject: form.subject, message: form.message }),
+      });
+      if (res.ok) {
+        setStatus('success');
+        setForm({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus('idle'), 5000);
+      } else {
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 4000);
+      }
+    } catch {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   };
   const contactItems = [
     { icon: <FiMail />, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-    { icon: <FiGithub />, label: 'GitHub', value: 'github.com/darwinvillanueva', href: personalInfo.github },
-    { icon: <FiLinkedin />, label: 'LinkedIn', value: 'linkedin.com/in/darwinvillanueva', href: personalInfo.linkedin },
+    { icon: <FiLinkedin />, label: 'LinkedIn', value: 'linkedin.com/in/darwin-jr-villanueva-8b2858380', href: personalInfo.linkedin },
     { icon: <FiMapPin />, label: 'Location', value: personalInfo.location, href: null },
   ];
   return (
@@ -582,8 +684,10 @@ function Contact() {
             </div>
           </div>
           <div className="card contact__form-card">
-            {submitted ? (
-              <div className="contact__success"><span>✅</span><p>Opening your email client...</p></div>
+            {status === 'success' ? (
+              <div className="contact__success"><span>✅</span><p>Message sent! I'll get back to you soon.</p></div>
+            ) : status === 'error' ? (
+              <div className="contact__success"><span>❌</span><p>Something went wrong. Please try again or email me directly.</p></div>
             ) : (
               <form className="contact__form" onSubmit={handleSubmit}>
                 <div className="contact__form-row">
@@ -592,7 +696,9 @@ function Contact() {
                 </div>
                 <div className="contact__field"><label className="contact__label">Subject</label><input name="subject" value={form.subject} onChange={handleChange} placeholder="Project Collaboration" className="contact__input" required /></div>
                 <div className="contact__field"><label className="contact__label">Message</label><textarea name="message" value={form.message} onChange={handleChange} placeholder="Tell me about your project..." className="contact__input contact__textarea" rows={5} required /></div>
-                <button type="submit" className="btn btn-primary contact__submit"><FiSend /> Send Message</button>
+                <button type="submit" className="btn btn-primary contact__submit" disabled={status === 'sending'}>
+                  <FiSend /> {status === 'sending' ? 'Sending...' : 'Send Message'}
+                </button>
               </form>
             )}
           </div>
@@ -612,7 +718,6 @@ function Footer() {
         </div>
         <p className="footer__copy">© {new Date().getFullYear()} {personalInfo.name}. Built with ReactJS.</p>
         <div className="footer__socials">
-          <a href={personalInfo.github} target="_blank" rel="noreferrer"><FiGithub /></a>
           <a href={personalInfo.linkedin} target="_blank" rel="noreferrer"><FiLinkedin /></a>
           <a href={`mailto:${personalInfo.email}`}><FiMail /></a>
         </div>
@@ -622,18 +727,27 @@ function Footer() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
+
   return (
     <>
-      <Navbar />
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Home />
         <About />
         <Education />
         <Skills />
         <Projects />
-        <Achievements />
         <Competitions />
-        <Leadership />
         <Certificates />
         <Resume />
         <Contact />
